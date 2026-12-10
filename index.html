@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#4f46e5">
+<title>受験スタディ｜5教科 暗記・過去問・分析</title>
+<style>
+:root{--bg:#f3f5fc;--card:#fff;--text:#1e2436;--sub:#6b7280;--line:#e6e8f0;--pri:#4f46e5;--pri2:#7c6cf5;--ok:#16a34a;--ng:#e23b4e;--warn:#f59e0b;--gold:#f5b800;--shadow:0 2px 14px rgba(30,40,80,.07);--eng:#2563eb;--math:#0891b2;--jp:#dc2626;--sci:#16a34a;--soc:#d97706}
+html[data-dark]{--bg:#0f1220;--card:#1a1e30;--text:#eef1fb;--sub:#9aa3b8;--line:#2a3048;--shadow:0 2px 16px rgba(0,0,0,.4)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:78px;overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 10px}
+.brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:7px}
+.brand .dot{width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,var(--pri),var(--pri2))}
+.iconbtn{border:none;background:var(--card);color:var(--text);width:38px;height:38px;border-radius:11px;box-shadow:var(--shadow);font-size:17px;cursor:pointer}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.h-title{font-size:13px;color:var(--sub);font-weight:800;margin:0 0 8px;letter-spacing:.3px}
+.row{display:flex;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.stat .n{font-size:22px;font-weight:800;line-height:1.1}.stat .l{font-size:11px;color:var(--sub);margin-top:3px}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 5px 0 #3b34b0;transition:.08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #3b34b0}
+.btn.sec{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:0 4px 0 var(--line)}.btn.sec:active{box-shadow:0 1px 0 var(--line)}
+.btn.ok{background:var(--ok);box-shadow:0 5px 0 #0f7c38}.btn.ok:active{box-shadow:0 2px 0 #0f7c38}
+.btn.ng{background:var(--card);color:var(--ng);border:1px solid var(--ng);box-shadow:0 4px 0 rgba(226,59,78,.3)}
+.btn.sm{padding:11px;font-size:13px;border-radius:12px;box-shadow:0 3px 0 var(--line)}
+.btn.ghost{background:transparent;color:var(--pri);box-shadow:none;border:1px dashed var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;transition:.15s}
+.chip.on{color:#fff;background:var(--pri);border-color:var(--pri)}.chip.on[data-s]{background:var(--c);border-color:var(--c)}
+.subdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;border:1px solid var(--line)}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);padding:9px;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.muted{color:var(--sub);font-size:13px}.center{text-align:center}
+.xpbar{height:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:8px;transition:.5s}
+.cal{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.cal i{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:7px 0}
+.bar-row .lab{width:66px;font-size:12px;font-weight:800;flex-shrink:0}
+.bar-row .track{flex:1;height:14px;background:var(--bg);border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.bar-row .fill{height:100%;border-radius:7px;transition:.6s}.bar-row .val{width:52px;text-align:right;font-size:12px;color:var(--sub);flex-shrink:0}
+.legend{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--sub);justify-content:flex-end;margin-top:8px}.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;max-width:720px;margin:0 auto;z-index:30}
+.nav button{flex:1;border:none;background:transparent;color:var(--sub);padding:9px 0 10px;font-size:10px;cursor:pointer;font-weight:800}
+.nav button .ic{display:block;font-size:20px;line-height:1.3}.nav button.on{color:var(--pri)}
+.bubble{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14px;font-weight:700}
+.bubble:after{content:"";position:absolute;left:28px;bottom:-9px;width:16px;height:16px;background:var(--bg);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.badge{display:flex;align-items:center;gap:10px;padding:11px;border-radius:13px;border:1px solid var(--line);background:var(--card);margin-bottom:9px}
+.badge .bi{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:var(--bg)}
+.badge.on .bi{background:linear-gradient(135deg,var(--gold),#ffd84d)}.badge.off{opacity:.5}
+.badge .bt{font-weight:800;font-size:14px}.badge .bd{font-size:12px;color:var(--sub)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.toggle{width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;border:none;cursor:pointer;flex-shrink:0}
+.toggle i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.toggle.on{background:var(--pri)}.toggle.on i{left:23px}
+.empty{text-align:center;color:var(--sub);padding:26px 10px;font-size:14px}
+.pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--sub)}
+.list-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border:none}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;background:var(--bg);color:var(--text);font-family:inherit}
+.session{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column}.session.show{display:flex}
+.s-top{display:flex;align-items:center;gap:10px;padding:14px;max-width:720px;margin:0 auto;width:100%}
+.s-top .x{font-size:22px;background:none;border:none;color:var(--sub);cursor:pointer}
+.pbar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:.3s;border-radius:6px}
+.s-body{flex:1;overflow:auto;padding:0 14px;max-width:720px;margin:0 auto;width:100%}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 16px;margin-top:8px}
+.qtag{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;color:#fff;margin-bottom:10px}
+.flashfront{font-size:30px;font-weight:800;text-align:center;padding:24px 6px;min-height:110px;display:flex;align-items:center;justify-content:center;word-break:break-word}
+.flashback{border-top:1px dashed var(--line);margin-top:12px;padding-top:14px;font-size:18px;text-align:center;line-height:1.7;animation:pop .25s}
+.qtext{font-size:19px;font-weight:800;margin:4px 0 14px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:13px;padding:14px;font-size:15px;font-weight:700;margin-bottom:10px;cursor:pointer;transition:.12s;box-shadow:0 3px 0 var(--line)}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.opt.correct{border-color:var(--ok);background:rgba(22,163,74,.12);box-shadow:0 3px 0 #0f7c38;animation:pop .25s}
+.opt.wrong{border-color:var(--ng);background:rgba(226,59,78,.12);box-shadow:0 3px 0 rgba(226,59,78,.4);animation:shake .35s}.opt.dim{opacity:.5}
+.exp{background:var(--bg);border-radius:12px;padding:13px;font-size:14px;margin-top:4px;border:1px solid var(--line);animation:pop .25s}.exp b{font-size:15px}
+.s-foot{padding:12px 14px calc(14px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;width:100%;display:flex;gap:10px}.s-foot .btn{flex:1}
+.big-emoji{font-size:54px;margin:6px 0}.score{font-size:40px;font-weight:800}.mascot{display:block;margin:0 auto}
+.reactbox{display:flex;align-items:center;gap:12px}.reactbox .mascot{flex-shrink:0}
+.xpfloat{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-size:30px;font-weight:800;color:var(--gold);z-index:70;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.2);animation:floatup 1s forwards}
+.modal{position:fixed;inset:0;background:rgba(10,12,25,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .25s}
+.modal .box{background:var(--card);border-radius:22px;padding:26px 22px;text-align:center;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .3s}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:90;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;animation:drop .4s}
+.conf{position:fixed;top:-12px;width:10px;height:14px;z-index:85;pointer-events:none;border-radius:2px}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes drop{from{transform:translate(-50%,-30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes floatup{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}25%{opacity:1;transform:translate(-50%,-10px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes conffall{to{transform:translateY(105vh) rotate(680deg);opacity:.9}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.bob{animation:bob 2.4s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<nav class="nav" id="nav">
+  <button data-v="home" class="on"><span class="ic">🏠</span>ホーム</button>
+  <button data-v="study"><span class="ic">⚡</span>学習</button>
+  <button data-v="exam"><span class="ic">📝</span>過去問</button>
+  <button data-v="review"><span class="ic">🔁</span>復習</button>
+  <button data-v="stats"><span class="ic">📊</span>分析</button>
+</nav>
+<div class="session" id="session"></div>
+<div id="overlay"></div>
+<input type="file" id="filein" accept=".json,.txt" style="display:none">
+<script>
+/* ===================== データバンク（5教科・大幅増量） ===================== */
+let SUBJECTS={"英語":{c:"var(--eng)",k:"eng"},"数学":{c:"var(--math)",k:"math"},"国語":{c:"var(--jp)",k:"jp"},"理科":{c:"var(--sci)",k:"sci"},"社会":{c:"var(--soc)",k:"soc"}};
+const PALETTE=["#4f46e5","#0891b2","#dc2626","#16a34a","#d97706","#7c3aed","#db2777","#0d9488"];
+/* 英単語 */
+const engWords=[["improve","改善する"],["increase","増える・増やす"],["decrease","減る・減らす"],["although","～だけれども"],["because","～だから"],["between","～の間に"],["borrow","借りる"],["bring","持ってくる"],["build","建てる"],["catch","つかまえる"],["choose","選ぶ"],["collect","集める"],["continue","続ける"],["decide","決める"],["difficult","難しい"],["discover","発見する"],["during","～の間ずっと"],["enough","十分な"],["environment","環境"],["especially","特に"],["experience","経験"],["expensive","高価な"],["explain","説明する"],["favorite","お気に入りの"],["foreign","外国の"],["future","未来"],["health","健康"],["hobby","趣味"],["hungry","空腹の"],["important","重要な"],["introduce","紹介する"],["invent","発明する"],["language","言語"],["machine","機械"],["message","伝言"],["mistake","間違い"],["necessary","必要な"],["opinion","意見"],["perhaps","たぶん"],["popular","人気のある"],["practice","練習する"],["prepare","準備する"],["probably","おそらく"],["produce","生産する"],["protect","守る"],["realize","気づく・実現する"],["reason","理由"],["remember","覚えている"],["research","研究"],["result","結果"],["sentence","文"],["similar","似ている"],["suddenly","突然"],["together","一緒に"],["understand","理解する"],["agree","同意する"],["arrive","到着する"],["believe","信じる"],["century","世紀"],["communicate","伝え合う"],["culture","文化"],["dangerous","危険な"],["develop","発達させる"],["different","違った"],["difference","違い"],["example","例"],["excited","わくわくして"],["famous","有名な"],["follow","ついていく・従う"],["forget","忘れる"],["friendly","親しみやすい"],["government","政府"],["history","歴史"],["imagine","想像する"],["information","情報"],["interested","興味を持って"],["invite","招待する"],["knowledge","知識"],["local","地元の"],["member","一員"],["natural","自然の"],["nervous","緊張して"],["peace","平和"],["perfect","完璧な"],["person","人"],["pollution","汚染"],["population","人口"],["possible","可能な"],["power","力・電力"],["president","大統領・会長"],["problem","問題"],["receive","受け取る"],["recycle","再生利用する"],["relationship","関係"],["report","報告する"],["return","戻る・返す"],["save","救う・節約する"],["scientist","科学者"],["share","共有する"],["society","社会"],["solve","解決する"],["special","特別な"],["success","成功"],["support","支える"],["surprise","驚かせる"],["technology","科学技術"],["tradition","伝統"],["travel","旅行する"],["useful","役に立つ"],["volunteer","ボランティア"],["answer","答える・答え"],["beautiful","美しい"],["carefully","注意深く"],["cheap","安い"],["clean","そうじする・きれいな"],["close","閉じる・近い"],["cook","料理する"],["cost","(費用が)かかる"],["dream","夢"],["early","早く"],["easy","簡単な"],["effort","努力"],["enter","入る"],["fact","事実"],["feel","感じる"],["fill","満たす"],["free","自由な・無料の"],["fresh","新鮮な"],["glad","うれしい"],["hard","一生懸命に・かたい"],["heavy","重い"],["hold","持つ・開催する"],["hope","望む・希望"],["keep","保つ"],["kind","親切な・種類"],["laugh","笑う"],["lose","失う・負ける"],["meaning","意味"],["note","メモ・気づく"],["offer","申し出る"],["pass","通り過ぎる・合格する"],["plan","計画"],["quiet","静かな"],["raise","上げる・育てる"],["reach","到着する"],["ready","準備ができて"],["safe","安全な"],["sell","売る"],["sign","標識・署名する"],["strange","奇妙な"],["strong","強い"],["teach","教える"],["throw","投げる"],["tired","疲れた"],["true","本当の"],["voice","声"],["warm","暖かい"],["weather","天気"],["win","勝つ"],["worry","心配する"]];
+/* 英熟語 */
+const engIdiom=[["get up","起きる"],["go to bed","寝る"],["look for","～を探す"],["look forward to","～を楽しみに待つ"],["take care of","～の世話をする"],["be able to","～できる"],["be interested in","～に興味がある"],["be good at","～が得意だ"],["be proud of","～を誇りに思う"],["be afraid of","～を恐れる"],["be famous for","～で有名だ"],["be different from","～と異なる"],["a lot of","たくさんの"],["for example","たとえば"],["because of","～のために（理由）"],["thanks to","～のおかげで"],["instead of","～の代わりに"],["according to","～によれば"],["in front of","～の前に"],["as soon as","～するとすぐに"],["give up","あきらめる"],["find out","見つけ出す・分かる"],["put on","～を身につける"],["take off","～を脱ぐ・離陸する"],["turn on","（電気などを）つける"],["turn off","（電気などを）消す"],["grow up","成長する"],["come true","実現する"],["get to","～に着く"],["would like to","～したいと思う"],["have to","～しなければならない"],["had better","～したほうがよい"],["each other","お互い"],["at first","最初は"],["at last","ついに"],["be made of","（材料）でできている"],["look like","～のように見える"],["would you like","～はいかがですか"],["how about","～はどうですか"],["a few","少しの（数えられる）"],["a little","少しの（量）"],["no longer","もはや～ない"],["both A and B","AもBも両方"],["not only A but also B","AだけでなくBも"],["so ... that ~","とても…なので～"],["too ... to ~","…すぎて～できない"],["on one's way to","～へ行く途中で"],["take part in","～に参加する"],["be kind to","～に親切だ"],["hear from","～から便りがある"]];
+/* 英文法 */
+const engGram=[["She ( ) to school every day.",["goes","go","going","gone"],0,"三人称単数・現在 goes。"],["I have ( ) in Tokyo since 2015.",["lived","live","living","to live"],0,"現在完了〈have+過去分詞〉。"],["This is the book ( ) I bought.",["which","who","whose","what"],0,"物が先行詞の関係代名詞 which。"],["He is taller ( ) his brother.",["than","then","as","to"],0,"比較級のあとは than。"],["( ) you ever been to Kyoto?",["Have","Did","Do","Are"],0,"経験の現在完了。"],["English is ( ) all over the world.",["spoken","speak","speaking","spoke"],0,"受け身 be+過去分詞。"],["If it ( ) tomorrow, I will stay home.",["rains","will rain","rained","raining"],0,"条件のif節は現在形。"],["I want ( ) a doctor.",["to be","be","being","been"],0,"want to+原形。"],["She can play the piano, ( )?",["can't she","can she","doesn't she","isn't she"],0,"肯定文→否定の付加疑問。"],["There ( ) many students.",["are","is","was","has"],0,"複数なので are。"],["The boy ( ) is running is Ken.",["who","which","whose","whom"],0,"人が主語の関係代名詞 who。"],["This is the ( ) interesting book of the three.",["most","more","much","many"],0,"3つ以上の最上級 the most。"],["I'm looking forward to ( ) you.",["seeing","see","saw","seen"],0,"look forward to+動名詞。"],["It ( ) raining when I got up.",["was","is","were","did"],0,"過去進行形 was+-ing。"],["He has many ( ).",["friends","friend","a friend","friends"],0,"複数形は friends。"],["Which do you like ( ), tea or coffee?",["better","well","good","best"],0,"2つの比較は better。"],["I don't have ( ) money.",["any","some","many","a"],0,"否定文は any。"],["( ) old are you?",["How","What","Which","Who"],0,"年齢は How old。"],["The movie made me ( ).",["happy","happily","happiness","to happy"],0,"make+O+形容詞。"],["I'll call you when I ( ) home.",["get","will get","got","getting"],0,"時のwhen節は現在形。"],["This book is ( ) difficult for me to read.",["too","so","very much","enough"],0,"too～to…構文。"],["She has been studying ( ) three hours.",["for","since","during","in"],0,"期間は for。"],["I enjoy ( ) soccer.",["playing","play","to play","played"],0,"enjoy+動名詞。"],["He is as tall ( ) his father.",["as","than","so","to"],0,"as～as 原級比較。"],["Can you tell me ( ) to go?",["how","what","which","whose"],0,"how to+原形。"],["The letter was written ( ) Ken.",["by","in","with","for"],0,"受け身の動作主は by。"],["I have ( ) finished my homework.",["already","yet","ago","since"],0,"完了「もう」は already。"],["( ) is your birthday?",["When","Who","Which","Whose"],0,"日付・時は When。"],["The baby ( ) now.",["is sleeping","sleep","slept","sleeps"],0,"now なので現在進行形。"],["This is the tallest tower ( ) Japan.",["in","at","on","of"],0,"範囲は in。"]];
+/* 数学 公式 */
+const mathForm=[["三角形の面積","底辺 × 高さ ÷ 2"],["円の面積","π × 半径 × 半径（πr²）"],["円周の長さ","2 × π × 半径（2πr）"],["平行四辺形の面積","底辺 × 高さ"],["台形の面積","(上底 + 下底) × 高さ ÷ 2"],["ひし形の面積","対角線 × 対角線 ÷ 2"],["球の体積","4/3 × π × 半径³"],["球の表面積","4 × π × 半径²"],["角柱・円柱の体積","底面積 × 高さ"],["角錐・円錐の体積","底面積 × 高さ ÷ 3"],["おうぎ形の弧の長さ","2πr × (中心角 ÷ 360)"],["おうぎ形の面積","πr² × (中心角 ÷ 360)"],["三平方の定理","a² + b² = c²（直角三角形）"],["一次関数の式","y = ax + b（a=傾き, b=切片）"],["比例の式","y = ax"],["反比例の式","y = a/x"],["変化の割合","yの増加量 ÷ xの増加量（＝傾きa）"],["2次方程式の解の公式","x = (-b ± √(b²-4ac)) / 2a"],["乗法公式","(a+b)² = a² + 2ab + b²"],["速さ","道のり ÷ 時間"],["道のり","速さ × 時間"],["平均","合計 ÷ 個数"],["確率","あてはまる場合の数 ÷ 全体の場合の数"],["素数","1とその数以外に約数をもたない数（2,3,5,7…）"],["最頻値","データで最も多く現れる値"],["中央値","データを並べたときのまん中の値"],["相対度数","その階級の度数 ÷ 全体の度数"],["円周角の定理","同じ弧の円周角は中心角の半分"],["多角形の外角の和","何角形でも 360°"]];
+/* 数学 問題 */
+const mathQ=[["-3 + 5 × (-2) =",["-13","7","-16","13"],0,"5×(-2)=-10、-3-10=-13。"],["2(x-3)=x+4 を解くと？",["x=10","x=2","x=-10","x=5"],0,"2x-6=x+4→x=10。"],["(x+3)(x-5) を展開すると？",["x²-2x-15","x²+2x-15","x²-2x+15","x²-8x-15"],0,"和-2,積-15。"],["√12 を簡単にすると？",["2√3","3√2","4√3","2√6"],0,"√(4×3)=2√3。"],["y=2x+1 で x=3 のとき y は？",["7","5","3","6"],0,"2×3+1=7。"],["y は x に反比例し x=2でy=6。x=3のとき？",["4","9","6","2"],0,"12/3=4。"],["x²-5x+6=0 の解は？",["x=2, 3","x=-2, -3","x=1, 6","x=2, -3"],0,"(x-2)(x-3)=0。"],["半径5cmの円の面積は？",["25π cm²","10π cm²","5π cm²","50π cm²"],0,"π×5²=25π。"],["サイコロで偶数が出る確率は？",["1/2","1/3","1/6","2/3"],0,"3/6=1/2。"],["x+y=5, x-y=1 の解は？",["x=3, y=2","x=2, y=3","x=4, y=1","x=1, y=4"],0,"足して2x=6。"],["3² + 4² の値は？",["25","49","12","7"],0,"9+16=25。"],["a=-2 のとき a²-3a は？",["10","-2","-10","2"],0,"4+6=10。"],["√2 × √8 =",["4","√10","2√2","16"],0,"√16=4。"],["n角形の内角の和は？",["180×(n-2)","180×n","360×n","90×(n-2)"],0,"(n-2)個の三角形。"],["-6 ÷ (-2) + 1 =",["4","-4","-2","2"],0,"3+1=4。"],["りんご120円x個とみかん80円y個の代金は？",["120x+80y 円","120x-80y 円","200xy 円","(120+80)xy 円"],0,"代金の和。"],["y が x²に比例 x=2でy=8。比例定数aは？",["2","4","8","0.5"],0,"8=a×4。"],["円錐の体積は底面積×高さの何倍？",["1/3","1/2","2","3"],0,"柱の3分の1。"],["100を素因数分解すると？",["2²×5²","2×5²","2³×5","5³"],0,"100=4×25。"],["5a - 3a + 2a =",["4a","10a","0","6a"],0,"(5-3+2)a=4a。"],["(-2)³ =",["-8","8","-6","6"],0,"-2×-2×-2=-8。"],["2/3 + 1/6 =",["5/6","3/9","1/2","3/6"],0,"4/6+1/6=5/6。"],["x : 6 = 2 : 3 のとき x は？",["4","9","3","12"],0,"x/6=2/3→x=4。"],["y=-x+5 の傾きは？",["-1","5","1","-5"],0,"xの係数。"],["半径3cmの球の表面積は？",["36π cm²","9π cm²","12π cm²","36 cm²"],0,"4π×9=36π。"],["データ 2,4,4,6,9 の中央値は？",["4","5","6","4.5"],0,"まん中の値は4。"],["7 - (-3) =",["10","4","-10","-4"],0,"7+3=10。"],["3x = 12 のとき x =",["4","9","36","15"],0,"両辺を3でわる。"],["2a+3b に a=2, b=-1 を代入すると？",["1","7","-1","5"],0,"4-3=1。"],["たて4cm 横7cm の長方形の面積は？",["28 cm²","22 cm²","11 cm²","14 cm²"],0,"4×7=28。"],["時速60kmで2時間進む道のりは？",["120 km","30 km","62 km","3600 km"],0,"60×2=120。"],["60,70,80,90,100 の平均は？",["80","75","85","90"],0,"400÷5=80。"],["√9 + √16 =",["7","5","25","12"],0,"3+4=7。"],["x/2 + 1 = 4 の解は？",["6","3","8","10"],0,"x/2=3→x=6。"]];
+/* 国語 漢字 */
+const jpKanji=[["遂行","すいこう","やりとげること"],["把握","はあく","しっかり理解すること"],["貢献","こうけん","役に立つこと"],["概念","がいねん","大まかな考え"],["抽象","ちゅうしょう","具体的でないこと"],["顕著","けんちょ","はっきり目立つこと"],["妥協","だきょう","折り合いをつけること"],["模索","もさく","手さぐりで探すこと"],["繁栄","はんえい","栄えること"],["謙虚","けんきょ","ひかえめで素直"],["洗練","せんれん","あかぬけて上品"],["披露","ひろう","広く発表すること"],["唐突","とうとつ","だしぬけなこと"],["緻密","ちみつ","細かく正確"],["寛容","かんよう","心が広いこと"],["錯覚","さっかく","思い違い"],["促す","うながす","そうするよう仕向ける"],["著しい","いちじるしい","はっきり目立つ"],["培う","つちかう","養い育てる"],["滞る","とどこおる","順調に進まない"],["顧みる","かえりみる","振り返る・気にかける"],["覆す","くつがえす","ひっくり返す"],["遮る","さえぎる","間をふさぐ"],["繕う","つくろう","直す・とりつくろう"],["委ねる","ゆだねる","まかせる"],["憧憬","どうけい","あこがれ"],["曖昧","あいまい","はっきりしないこと"],["払拭","ふっしょく","ぬぐい去ること"],["示唆","しさ","それとなく示すこと"],["踏襲","とうしゅう","前のやり方を受け継ぐ"],["逸脱","いつだつ","本筋からはずれる"],["普遍","ふへん","すべてに共通すること"],["象徴","しょうちょう","シンボル"],["媒介","ばいかい","間を取り持つこと"],["便宜","べんぎ","都合がよいこと"],["憤慨","ふんがい","ひどく腹を立てる"],["懸念","けねん","心配・気がかり"],["猶予","ゆうよ","日時をのばすこと"],["繊細","せんさい","細やかで感じやすい"],["露呈","ろてい","むき出しになること"],["稚拙","ちせつ","未熟で下手"],["挫折","ざせつ","途中でくじけること"],["威嚇","いかく","おどすこと"],["慎重","しんちょう","注意深いこと"],["克服","こくふく","困難に打ち勝つ"],["貫徹","かんてつ","最後までつらぬく"],["奔走","ほんそう","あちこち駆け回る"],["潔白","けっぱく","やましいところがない"],["煩雑","はんざつ","こみ入ってわずらわしい"],["吟味","ぎんみ","念入りに調べること"],["円滑","えんかつ","すらすら進むこと"],["奮起","ふんき","気力を奮い起こす"],["愉快","ゆかい","楽しく気持ちよい"],["寛大","かんだい","心が広いこと"],["愛惜","あいせき","惜しみ大切にすること"],["率直","そっちょく","ありのままで素直"],["潤沢","じゅんたく","豊富にあること"],["拙速","せっそく","へただが速いこと"],["暫定","ざんてい","一時的に決めること"],["帰省","きせい","ふるさとに帰ること"],["折衷","せっちゅう","両方のよい所を取る"],["賢明","けんめい","かしこく適切"],["脚光","きゃっこう","世間の注目"],["殊勝","しゅしょう","けなげで感心"],["生粋","きっすい","混じりけがない"],["漠然","ばくぜん","ぼんやりしている"],["名残","なごり","心に残る余韻"],["発端","ほったん","物事の始まり"],["凡例","はんれい","使い方を示した決まり書き"]];
+/* 四字熟語 */
+const jpYoji=[["一期一会","いちごいちえ","一生に一度の出会いを大切に"],["温故知新","おんこちしん","昔を学んで新しい知識を得る"],["試行錯誤","しこうさくご","試みと失敗をくり返して解決に近づく"],["臨機応変","りんきおうへん","状況に応じて対応を変える"],["自画自賛","じがじさん","自分で自分をほめる"],["一石二鳥","いっせきにちょう","一つの行為で二つの利益"],["十人十色","じゅうにんといろ","人それぞれ好みや考えが違う"],["四面楚歌","しめんそか","まわりが敵ばかりで孤立"],["油断大敵","ゆだんたいてき","油断は大きな失敗のもと"],["一長一短","いっちょういったん","長所も短所もある"],["半信半疑","はんしんはんぎ","半ば信じ半ば疑う"],["一進一退","いっしんいったい","進んだり退いたりする"],["大同小異","だいどうしょうい","細かい違いはあるがほぼ同じ"],["単刀直入","たんとうちょくにゅう","前置きなく本題に入る"],["言語道断","ごんごどうだん","もってのほか"],["絶体絶命","ぜったいぜつめい","のがれられない危機"],["以心伝心","いしんでんしん","言葉にせず心が通じ合う"],["日進月歩","にっしんげっぽ","絶え間なく進歩する"],["起承転結","きしょうてんけつ","文章・話の組み立て"],["一心不乱","いっしんふらん","一つのことに集中する"],["心機一転","しんきいってん","気持ちをすっかり入れ替える"],["千差万別","せんさばんべつ","さまざまに異なること"],["弱肉強食","じゃくにくきょうしょく","強い者が弱い者を征する"],["我田引水","がでんいんすい","自分に都合よく取り計らう"],["公明正大","こうめいせいだい","公平で正しくやましくない"],["疑心暗鬼","ぎしんあんき","疑う心が不安を生む"],["針小棒大","しんしょうぼうだい","小さいことを大げさに言う"],["本末転倒","ほんまつてんとう","大事な事とつまらぬ事を取り違える"],["七転八起","しちてんはっき","何度失敗しても立ち上がる"],["創意工夫","そういくふう","新しく考え出す工夫"],["意味深長","いみしんちょう","深い意味が含まれる"],["前代未聞","ぜんだいみもん","今まで聞いたことがない"],["完全無欠","かんぜんむけつ","欠点がまったくない"],["自業自得","じごうじとく","自分の行いの報いを受ける"],["一刀両断","いっとうりょうだん","思い切って処理する"],["美辞麗句","びじれいく","うわべだけ飾った言葉"],["質実剛健","しつじつごうけん","飾らず心身ともに強い"],["有名無実","ゆうめいむじつ","名前だけで中身がない"],["異口同音","いくどうおん","多くの人が口をそろえて言う"],["一朝一夕","いっちょういっせき","ごくわずかの時間"]];
+/* 国語 問題 */
+const jpQ=[["「推敲」の読みは？",["すいこう","ついこう","すいぎょう","すうこう"],0,"文章を練り直すこと。"],["「矛盾」の意味は？",["つじつまが合わない","急いで進む","とても強い","静かな"],0,"故事成語。"],["「需要」の対義語は？",["供給","要求","消費","生産"],0,"需要↔供給。"],["「頭が____」で“かなわない”になる語は？",["上がらない","下がる","痛い","固い"],0,"頭が上がらない。"],["「花が 美しく 咲く」の述語は？",["咲く","花が","美しく","なし"],0,"文末の動作。"],["古文の「いと」の意味は？",["とても","いいえ","いつか","急いで"],0,"程度を強める。"],["『竹取物語』の主人公は？",["かぐや姫","浦島太郎","光源氏","清少納言"],0,"現存最古の物語。"],["五・七・五・七・七の定型詩は？",["短歌","俳句","川柳","漢詩"],0,"31音。"],["俳句の季節を表す語は？",["季語","枕詞","掛詞","序詞"],0,"季節感を表す。"],["「完璧」の読みは？",["かんぺき","かんへき","がんぺき","かんべき"],0,"欠点がない。"],["「____の上にも三年」は？",["石","岩","木","水"],0,"辛抱すれば報われる。"],["「主観」の対義語は？",["客観","主体","観念","客体"],0,"主観↔客観。"],["「小春日和」の意味は？",["晩秋～初冬のあたたかい晴天","春の暖かい日","春の雨","真冬の寒さ"],0,"春ではなく初冬。"],["「言う」の尊敬語は？",["おっしゃる","申す","参る","いたす"],0,"申す等は謙譲語。"],["「一期一会」の意味は？",["一生に一度の出会いを大切に","毎日会う","会わない方がよい","一度で飽きる"],0,"茶道由来。"],["「必然」の対義語は？",["偶然","当然","自然","突然"],0,"必ず↔たまたま。"],["「案ずるより____が易し」は？",["産む","言う","読む","走る"],0,"やってみれば案外簡単。"],["『枕草子』の作者は？",["清少納言","紫式部","兼好法師","鴨長明"],0,"随筆。"],["『徒然草』の作者は？",["兼好法師","清少納言","紀貫之","松尾芭蕉"],0,"随筆。"],["『奥の細道』の俳人は？",["松尾芭蕉","与謝蕪村","小林一茶","正岡子規"],0,"紀行文。"],["「私は 本を 読む」の主語は？",["私は","本を","読む","なし"],0,"動作の主。"],["「美しい花」の「美しい」の品詞は？",["形容詞","形容動詞","副詞","名詞"],0,"言い切りが「い」。"],["「蛇足」の意味は？",["よけいな付け足し","大切な部分","長い話","速い動き"],0,"なくてもよい余分。"],["「百聞は一見に____」",["しかず","およぶ","まさる","かなう"],0,"見る方が確か。"],["「五十歩百歩」に近い意味は？",["大差ない","正反対","とても優れる","数が多い"],0,"似たりよったり。"],["部首「氵(さんずい)」に関係するのは？",["水","火","木","手"],0,"水に関する漢字。"],["「おこなう」を漢字で書くと？",["行う","言う","会う","合う"],0,"行う。"],["手紙の「拝啓」に対する結語は？",["敬具","前略","早々","かしこ"],0,"拝啓↔敬具。"]];
+/* 理科 用語 */
+const sciTerm=[["光合成","光のエネルギーで水と二酸化炭素からデンプンと酸素をつくる"],["蒸散","葉の気孔から水が水蒸気として出ていくこと"],["呼吸","酸素を使い養分を分解しエネルギーを取り出す"],["細胞","生物のからだをつくる最小の単位"],["光の屈折","光が異なる物質へ進むとき境界で折れ曲がる"],["慣性","物体が運動の状態を保とうとする性質"],["オームの法則","電流は電圧に比例し抵抗に反比例（V=IR）"],["磁界","磁石や電流のまわりに磁力がはたらく空間"],["電磁誘導","コイル内の磁界変化で電流が流れる現象"],["原子","物質をつくる最小の粒子"],["分子","原子が結びついた粒子"],["イオン","原子が電気を帯びた粒子"],["中和","酸とアルカリが反応し水と塩ができる"],["酸化","物質が酸素と結びつく変化"],["還元","酸化物から酸素を取り除く変化"],["状態変化","温度で固体・液体・気体と変わる"],["融点","固体がとけて液体になる温度"],["沸点","液体が沸騰して気体になる温度"],["密度","物質1cm³あたりの質量"],["前線","暖かい空気と冷たい空気の境目"],["露点","水蒸気が水滴になり始める温度"],["震度","ある地点でのゆれの大きさ"],["マグニチュード","地震の規模の大きさ"],["堆積岩","土砂などが積もり固まった岩石"],["火成岩","マグマが冷えて固まった岩石"],["食物連鎖","生物の食べる・食べられるのつながり"],["生産者","光合成で有機物をつくる生物（植物）"],["分解者","死がいを無機物に分解する（菌類・細菌）"],["遺伝子","形質を決める情報（DNA）"],["顕性(優性)の法則","対立形質の一方だけが現れる"],["反射","光が物体の表面ではね返る"],["質量保存の法則","化学変化の前後で質量は変わらない"],["蒸留","加熱し出た気体を冷やして取り出す"],["溶解度","一定量の水にとける最大量"],["再結晶","温度差で純粋な結晶を取り出す"],["化合","2種以上の物質が結びつき別物になる"],["分解","1つの物質が2つ以上に分かれる"],["電解質","水にとかすと電流を通す物質"],["発熱反応","熱を放出する化学変化"],["吸熱反応","熱を吸収する化学変化"],["合力","2つ以上の力を合わせた1つの力"],["作用・反作用","力を加えると逆向きの同じ力を受ける"],["浮力","液体や気体が物体を押し上げる力"],["仕事(理科)","力×力の向きに動いた距離（単位J）"],["仕事率","1秒あたりの仕事（単位W）"],["位置エネルギー","高い所の物体がもつエネルギー"],["運動エネルギー","動く物体がもつエネルギー"],["力学的エネルギー保存","位置と運動のエネルギーの和は一定"],["道管","根から吸った水や養分の通り道"],["師管","葉でできた養分の通り道"],["気孔","葉にある気体の出入り口"],["葉緑体","光合成を行う緑色の粒"],["消化酵素","食物を分解する物質（アミラーゼ等）"],["肺胞","肺の小さな袋。気体交換を行う"],["動脈","心臓から送り出される血液の血管"],["静脈","心臓へ戻る血液の血管"],["セキツイ動物","背骨をもつ動物"],["無セキツイ動物","背骨をもたない動物"],["恒星","みずから光る星（太陽など）"],["惑星","恒星のまわりを回る星（地球など）"],["凸レンズ","光を集めるレンズ"],["実像","スクリーンにうつる上下逆の像"],["虚像","レンズ越しに見える正立の像"],["電力","1秒あたりに使う電気エネルギー（W=V×A）"],["電力量","電力×時間（Wh・J）"],["直列回路","電流の道が1本の回路"],["並列回路","電流の道が枝分かれした回路"],["飽和水蒸気量","空気がふくめる水蒸気の最大量"],["湿度","飽和水蒸気量に対する水蒸気量の割合"],["偏西風","中緯度上空をふく西よりの風"],["日周運動","地球の自転による天体の見かけの動き"],["年周運動","地球の公転による星座の季節変化"],["対立形質","同時に現れない一対の形質"],["純系","親と同じ形質を代々伝える系統"],["細胞分裂","1つの細胞が2つに分かれること"]];
+/* 理科 問題 */
+const sciQ=[["水の電気分解で陰極に出る気体は？",["水素","酸素","二酸化炭素","窒素"],0,"陰極:水素。"],["空気中から水中へ進む光に起こるのは？",["屈折","反射","回折","蒸発"],0,"境界で折れ曲がる。"],["光でデンプンをつくるはたらきは？",["光合成","呼吸","蒸散","消化"],0,"葉緑体で行う。"],["オームの法則で V は？",["V=I×R","V=I/R","V=R/I","V=I+R"],0,"電圧=電流×抵抗。"],["酸性の水溶液のpHは？",["7より小さい","ちょうど7","7より大きい","0のみ"],0,"中性が7。"],["質量100gにはたらく重力はおよそ？",["約1N","約10N","約100N","約0.1N"],0,"100g≒1N。"],["深成岩はどれ？",["花こう岩","玄武岩","安山岩","流紋岩"],0,"ゆっくり冷えた岩。"],["血液で酸素を運ぶ成分は？",["赤血球","白血球","血小板","血しょう"],0,"ヘモグロビン。"],["固体から直接気体になる変化は？",["昇華","蒸発","凝固","融解"],0,"ドライアイス等。"],["音の高さを決めるのは？",["振動数","振幅","音速","温度"],0,"多いほど高い。"],["2H₂ + O₂ → ( ) は？",["2H₂O","H₂O","2HO","H₂O₂"],0,"水ができる。"],["維管束をもち胞子でふえる植物は？",["シダ植物","コケ植物","被子植物","裸子植物"],0,"コケは維管束なし。"],["地震で先に届く波は？",["P波","S波","同時","場所による"],0,"P波=初期微動。"],["酸とアルカリで水と塩ができる反応は？",["中和","酸化","還元","電離"],0,"中和。"],["電流の単位は？",["アンペア","ボルト","ワット","オーム"],0,"記号A。"],["食物連鎖の出発点の生物は？",["生産者","消費者","分解者","捕食者"],0,"植物など。"],["仕事の単位は？",["ジュール","ニュートン","ワット","パスカル"],0,"記号J。"],["心臓から送り出される血液の血管は？",["動脈","静脈","毛細血管","リンパ管"],0,"動脈。"],["背骨をもつ動物を何という？",["セキツイ動物","無セキツイ動物","軟体動物","節足動物"],0,"魚・両生類等。"],["みずから光る星は？",["恒星","惑星","衛星","すい星"],0,"太陽など。"],["水にとかすと電流を通す物質は？",["電解質","非電解質","有機物","純水"],0,"食塩など。"],["力の単位は？",["ニュートン","ジュール","ワット","アンペア"],0,"記号N。"],["惑星のまわりを回る天体は？",["衛星","恒星","すい星","銀河"],0,"月など。"],["葉で水が水蒸気となって出る現象は？",["蒸散","光合成","呼吸","吸収"],0,"気孔から。"],["電力の単位は？",["ワット","ジュール","アンペア","ボルト"],0,"記号W。"],["抵抗2つを直列につなぐと合成抵抗は？",["2つの和","2つの差","変わらない","半分"],0,"直列は足し算。"],["地球が1日1回転することを何という？",["自転","公転","日周運動","年周運動"],0,"地軸を中心に回る。"],["BTB溶液はアルカリ性で何色？",["青色","黄色","赤色","緑色"],0,"中性は緑、酸性は黄。"],["季節の変化が起こる主な原因は？",["地軸の傾き","地球の自転","月の引力","太陽の自転"],0,"公転＋地軸の傾き。"],["水素を集めるのに適した方法は？",["水上置換法","上方置換法","下方置換法","自然放置"],0,"水にとけにくい。"],["湿度が100%のとき空気は？",["飽和している","乾燥している","気温0度","水がない"],0,"もう水蒸気をふくめない。"],["凸レンズでスクリーンにうつる像は？",["実像","虚像","像はできない","正立像"],0,"上下左右が逆。"]];
+/* 社会 歴史 */
+const hist=[["大化の改新","645年。中大兄皇子と中臣鎌足が蘇我氏を倒した政治改革"],["大宝律令","701年。唐にならい国のしくみを整えた"],["平城京","710年。奈良の都"],["平安京","794年。桓武天皇が京都に移した都"],["遣唐使の停止","894年。菅原道真の提案で廃止"],["鎌倉幕府","1185年ごろ。源頼朝が開いた武士の政権"],["承久の乱","1221年。後鳥羽上皇が敗れた"],["御成敗式目","1232年。北条泰時の武士の法律"],["元寇","1274・1281年。元が二度攻めてきた"],["室町幕府","1338年。足利尊氏が開いた"],["応仁の乱","1467年。戦国時代のきっかけ"],["鉄砲伝来","1543年。種子島にポルトガル人が伝えた"],["キリスト教伝来","1549年。ザビエルが日本に伝えた"],["本能寺の変","1582年。織田信長が倒された"],["江戸幕府","1603年。徳川家康が開いた"],["鎖国の完成","1639年ごろ。外交を大きく制限"],["享保の改革","1716年～。徳川吉宗"],["ペリー来航","1853年。浦賀に来て開国をせまった"],["日米和親条約","1854年。下田・函館を開港"],["明治維新","1868年～。近代化の改革"],["廃藩置県","1871年。藩を廃止し県を置いた"],["大日本帝国憲法","1889年。天皇主権の憲法"],["日清戦争","1894～95年。日本が清に勝利"],["日露戦争","1904～05年。日本がロシアに勝利"],["第一次世界大戦","1914～18年"],["関東大震災","1923年"],["満州事変","1931年"],["日中戦争","1937年～"],["太平洋戦争","1941～45年"],["日本国憲法","1946年公布・1947年施行"],["サンフランシスコ平和条約","1951年。日本が独立回復"],["高度経済成長","1950年代後半～1973年"],["縄文時代","狩り・漁・採集の生活。縄目文様の土器"],["弥生時代","稲作が広まり青銅器・鉄器が伝わる"],["卑弥呼","邪馬台国の女王。魏に使いを送った"],["聖武天皇","奈良時代、東大寺の大仏をつくらせた"],["墾田永年私財法","743年。開いた土地の私有を認めた"],["藤原道長","平安時代、摂関政治の全盛"],["平清盛","1167年、武士初の太政大臣"],["建武の新政","1334年。後醍醐天皇の天皇中心の政治"],["勘合貿易","足利義満が始めた明との貿易"],["楽市・楽座","織田信長の商業自由化策"],["太閤検地","豊臣秀吉が土地を調べた"],["刀狩","豊臣秀吉が百姓から武器を取り上げた"],["参勤交代","徳川家光が定めた大名の制度"],["寛政の改革","1787年～。松平定信"],["天保の改革","1841年～。水野忠邦"],["大政奉還","1867年。徳川慶喜が政権を朝廷に返した"],["五箇条の御誓文","1868年。新政府の基本方針"],["地租改正","1873年。土地価格を基準に現金で納税"],["自由民権運動","国会開設などを求めた運動"],["下関条約","1895年。日清戦争の講和条約"],["ポーツマス条約","1905年。日露戦争の講和条約"],["第二次世界大戦","1939～45年"],["国際連合","1945年成立。世界平和を目指す組織"],["冠位十二階","603年。聖徳太子が才能で役人を登用"],["遣隋使","607年。小野妹子を隋に送った"],["金閣","足利義満が建てた（北山文化）"],["銀閣","足利義政が建てた（東山文化）"],["島原・天草一揆","1637年。キリシタン弾圧に対する一揆"],["生類憐みの令","徳川綱吉が出した動物愛護の法令"],["富国強兵","国を富ませ軍を強くする明治の方針"],["殖産興業","明治政府の近代産業育成策"],["文明開化","明治初期の西洋文化の流入"],["学制","1872年。近代的な学校制度"]];
+/* 社会 地理 */
+const geo=[["環太平洋造山帯","太平洋を囲む地震・火山の多い地帯"],["季節風(モンスーン)","季節で向きが変わる風"],["扇状地","川が山から出る所の扇形の地形"],["三角州","川の河口に土砂が積もった地形"],["リアス海岸","入り組んだ海岸線。三陸など"],["促成栽培","温暖な気候で出荷を早める（高知・宮崎）"],["抑制栽培","涼しい気候で出荷を遅らせる"],["太平洋ベルト","関東～北九州の工業地帯"],["排他的経済水域","沿岸から200海里の資源利用権"],["信濃川","日本一長い川"],["本初子午線","経度0度（グリニッジ）"],["赤道","緯度0度"],["政令指定都市","人口50万以上の大都市"],["過疎","人口が減りすぎた状態"],["近郊農業","大都市近くで野菜などをつくる"],["二毛作","1年に2種類の作物をつくる"],["栽培漁業","稚魚を育て放流し育ってからとる"],["養殖業","いけすで魚介類を育てる"],["地産地消","地元の産物を地元で消費"],["ハザードマップ","災害の危険度や避難場所の地図"],["等高線","同じ高さの地点を結んだ線"],["緯度","赤道から南北の位置"],["経度","本初子午線から東西の位置"],["時差","経度15度ごとに1時間のずれ"],["中京工業地帯","自動車工業がさかん（愛知中心）"],["瀬戸内工業地域","石油化学がさかん"],["やませ","東北の夏の冷たい北東風"],["カルデラ","噴火でできた大きなくぼ地"],["畜産","肉牛・豚・鶏などを飼育する農業"],["潮目(潮境)","暖流と寒流がぶつかる好漁場"],["黒潮","太平洋側を流れる暖流"],["親潮","北から流れる寒流"],["ヒートアイランド","都市部の気温が周囲より高くなる現象"],["世界遺産","人類共通の貴重な自然・文化財"],["内陸性気候","海から離れ昼夜・夏冬の気温差が大きい"],["太平洋側の気候","夏に雨が多く冬は乾燥する"],["日本海側の気候","冬に雪が多い"],["少子高齢化","子どもが減り高齢者の割合が増える"]];
+/* 社会 公民 */
+const civ=[["三権分立","立法・行政・司法に分け抑制し合う"],["国民主権","政治を決める力が国民にある"],["基本的人権の尊重","生まれながらの権利を大切に"],["平和主義","戦争放棄・戦力不保持（9条）"],["議院内閣制","内閣が国会の信任で成り立つ"],["内閣総理大臣","国会が指名。国会議員から選ぶ"],["違憲審査権","法律が憲法違反か裁判所が判断"],["地方自治","住民が地域の政治を行う"],["需要と供給","価格は買う量と売る量で決まる"],["累進課税","所得が多いほど税率が高い"],["社会保障制度","社会保険・公的扶助・社会福祉・公衆衛生"],["直接税と間接税","直接=所得税、間接=消費税"],["世論","社会の多くの人の意見"],["選挙の四原則","普通・平等・直接・秘密"],["衆議院の優越","予算・条約等で衆議院が優先"],["三審制","同じ事件で3回まで裁判を受けられる"],["裁判員制度","国民が刑事裁判に参加"],["条例","地方公共団体が定めるきまり"],["直接請求権","署名で条例制定などを求める権利"],["均衡価格","需要と供給が一致した価格"],["独占禁止法","公正な競争を守る法律"],["財政","国や地方の収入と支出の活動"],["歳入","1年間の収入"],["歳出","1年間の支出"],["公債(国債)","国が借金のため発行する証券"],["インフレーション","物価が続けて上がること"],["為替相場","自国通貨と外国通貨の交換比率"],["グローバル化","人・物・金・情報が国境を越える"],["憲法改正","各議院の総議員の3分の2以上＋国民投票で過半数"],["国事行為","天皇が内閣の助言と承認で行う形式的行為"],["モンテスキュー","三権分立を唱えた思想家"],["ルソー","人民主権を唱えた（社会契約説）"],["公共の福祉","人権が社会全体の利益で制限される"],["クーリングオフ","一定期間内なら契約を解除できる制度"],["円高","円の価値が上がること"],["円安","円の価値が下がること"],["消費税","商品やサービスにかかる間接税"],["バリアフリー","障壁を取り除き誰もが使いやすく"]];
+/* 社会 問題 */
+const socQ=[["鎌倉幕府を開いた人物は？",["源頼朝","足利尊氏","徳川家康","平清盛"],0,"武士初の政権。"],["1603年に江戸幕府を開いたのは？",["徳川家康","徳川家光","織田信長","豊臣秀吉"],0,"関ヶ原の後。"],["794年に都が移された場所は？",["平安京","平城京","藤原京","難波宮"],0,"現在の京都。"],["1853年に浦賀に来航したのは？",["ペリー","ハリス","ザビエル","コロンブス"],0,"開国要求。"],["1868年に始まった近代化改革は？",["明治維新","大化の改新","文明開化","享保の改革"],0,"明治の大改革。"],["日本国憲法が施行された年は？",["1947年","1946年","1889年","1951年"],0,"公布1946,施行1947。"],["太平洋戦争が終わった年は？",["1945年","1941年","1939年","1950年"],0,"8月終戦。"],["聖徳太子が定めた役人の心得は？",["十七条の憲法","御成敗式目","武家諸法度","大宝律令"],0,"604年。"],["鎖国中に長崎で貿易を許された国は？",["オランダ・中国","英仏","西・葡","米露"],0,"出島。"],["日本一長い川は？",["信濃川","利根川","石狩川","北上川"],0,"長野～新潟。"],["標準時子午線が通る都市は？",["兵庫県明石市","東京都","京都市","福岡市"],0,"東経135度。"],["世界で最も面積が大きい国は？",["ロシア","カナダ","中国","アメリカ"],0,"約1710万km²。"],["三大都市圏に含まれないのは？",["札幌","東京","大阪","名古屋"],0,"三大=東京・大阪・名古屋。"],["冬に雪が多いのはどちら側？",["日本海側","太平洋側","瀬戸内","内陸"],0,"季節風の影響。"],["等高線の間隔が狭いほど傾斜は？",["急","ゆるやか","平ら","無関係"],0,"狭い=急。"],["国の権力を3つに分けるしくみは？",["三権分立","地方自治","議院内閣制","国民主権"],0,"立法・行政・司法。"],["日本の国会は何院制？",["二院制","一院制","三院制","四院制"],0,"衆議院と参議院。"],["選挙権が得られる年齢は？",["18歳","20歳","16歳","25歳"],0,"2016年から18歳。"],["三大原則に含まれないのは？",["三権分立","国民主権","基本的人権の尊重","平和主義"],0,"三権分立は原則だが三大原則ではない。"],["内閣総理大臣を指名するのは？",["国会","天皇","最高裁","国民投票"],0,"国会議員から。"],["豊臣秀吉が武器を取り上げた政策は？",["刀狩","検地","楽市","参勤交代"],0,"一揆を防ぐため。"],["徳川家光が定めた大名の制度は？",["参勤交代","刀狩","鎖国","検地"],0,"江戸と領地を往復。"],["1867年に政権を朝廷に返したのは？",["大政奉還","王政復古","廃藩置県","版籍奉還"],0,"徳川慶喜。"],["稲作が広まった時代は？",["弥生時代","縄文時代","古墳時代","平安時代"],0,"青銅器・鉄器も。"],["国民が刑事裁判に参加する制度は？",["裁判員制度","三審制","違憲審査","弾劾裁判"],0,"2009年開始。"],["物価が続けて上がることを？",["インフレーション","デフレーション","円高","不況"],0,"物価上昇。"],["自動車工業がさかんな工業地帯は？",["中京工業地帯","京浜工業地帯","阪神工業地帯","北九州"],0,"愛知中心。"],["地元の産物を地元で消費することを？",["地産地消","促成栽培","二毛作","養殖業"],0,"輸送も減らせる。"],["日本国憲法の改正に必要なのは？",["各議院の3分の2以上の賛成と国民投票","内閣の決定のみ","国会の過半数のみ","天皇の承認"],0,"国民投票で過半数。"],["三権分立を唱えた思想家は？",["モンテスキュー","ルソー","リンカン","ロック"],0,"『法の精神』。"],["温暖な気候で出荷を早める栽培を？",["促成栽培","抑制栽培","二毛作","輪作"],0,"ビニールハウス等を利用。"],["足利義満が建てた建物は？",["金閣","銀閣","東大寺","平等院"],0,"北山文化。"],["明治政府が軍を強くした方針は？",["富国強兵","文明開化","殖産興業","地租改正"],0,"富国＋強兵。"],["一定期間内に契約を解除できる制度は？",["クーリングオフ","PL法","累進課税","独占禁止法"],0,"訪問販売などで。"],["物価が上がり続ける現象を？",["インフレーション","デフレーション","円高","好況"],0,"お金の価値が下がる。"],["暖流と寒流がぶつかる好漁場を？",["潮目(潮境)","扇状地","三角州","リアス海岸"],0,"魚が集まる。"]];
+/* ---- 統合 ---- */
+function F(s,c,f,b,n){return{id:(SUBJECTS[s]?SUBJECTS[s].k:'x')+'-'+c+'-f'+n,subject:s,category:c,type:'f',front:f,back:b};}
+function C(s,c,a,n){return{id:(SUBJECTS[s]?SUBJECTS[s].k:'x')+'-'+c+'-c'+n,subject:s,category:c,type:'c',q:a[0],choices:a[1],a:a[2],exp:a[3]};}
+function buildBuiltin(){const A=[];
+ engWords.forEach((x,i)=>A.push(F("英語","単語",x[0],x[1],i)));
+ engIdiom.forEach((x,i)=>A.push(F("英語","熟語",x[0],x[1],i)));
+ engGram.forEach((x,i)=>A.push(C("英語","文法",x,i)));
+ mathForm.forEach((x,i)=>A.push(F("数学","公式",x[0],x[1],i)));
+ mathQ.forEach((x,i)=>A.push(C("数学","計算・関数",x,i)));
+ jpKanji.forEach((x,i)=>A.push(F("国語","漢字",x[0],x[1]+"　"+x[2],i)));
+ jpYoji.forEach((x,i)=>A.push(F("国語","四字熟語",x[0],x[1]+"　"+x[2],i)));
+ jpQ.forEach((x,i)=>A.push(C("国語","語句・古文",x,i)));
+ sciTerm.forEach((x,i)=>A.push(F("理科","用語",x[0],x[1],i)));
+ sciQ.forEach((x,i)=>A.push(C("理科","演習",x,i)));
+ hist.forEach((x,i)=>A.push(F("社会","歴史",x[0],x[1],i)));
+ geo.forEach((x,i)=>A.push(F("社会","地理",x[0],x[1],i)));
+ civ.forEach((x,i)=>A.push(F("社会","公民",x[0],x[1],i)));
+ socQ.forEach((x,i)=>A.push(C("社会","演習",x,i)));
+ return A;}
+let ITEMS=[],CATS={};
+function hashId(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'c'+h.toString(36);}
+function normItem(o){if(!o)return null;const subject=(o.subject||'その他').trim(),category=(o.category||'一般').trim();
+ if(o.q&&Array.isArray(o.choices)&&o.choices.length>=2)return{id:hashId(subject+'|'+o.q),subject,category,type:'c',q:String(o.q),choices:o.choices.map(String),a:Math.max(0,Math.min(o.choices.length-1,o.a|0)),exp:o.exp?String(o.exp):''};
+ if(o.front!=null&&o.back!=null)return{id:hashId(subject+'|'+o.front),subject,category,type:'f',front:String(o.front),back:String(o.back)};
+ return null;}
+function ensureSubjects(){let ki=0;ITEMS.forEach(i=>{if(!SUBJECTS[i.subject]){SUBJECTS[i.subject]={c:PALETTE[(Object.keys(SUBJECTS).length)%PALETTE.length],k:'u'+(ki++)};}});}
+function rebuildItems(){ITEMS=buildBuiltin().concat((state.custom||[]).map(normItem).filter(Boolean));ensureSubjects();CATS={};Object.keys(SUBJECTS).forEach(s=>CATS[s]=[...new Set(ITEMS.filter(i=>i.subject===s).map(i=>i.category))]);}
+
+/* ===================== 状態管理 ===================== */
+const KEY='juken_study_v1';
+const BOX_MS=[0,10*60e3,24*36e5,3*24*36e5,7*24*36e5,16*24*36e5];
+let mem=false,state;
+function defState(){return{srs:{},log:{},settings:{goal:20,dark:false,sound:true},xp:0,achievements:[],maxStreak:0,custom:[]};}
+function load(){try{const r=localStorage.getItem(KEY);state=r?JSON.parse(r):defState();}catch(e){mem=true;state=defState();}
+ state.srs=state.srs||{};state.log=state.log||{};state.settings=Object.assign({goal:20,dark:false,sound:true},state.settings||{});
+ state.achievements=state.achievements||[];state.maxStreak=state.maxStreak||0;state.custom=state.custom||[];
+ rebuildItems();if(state.xp===undefined)state.xp=totalCorrect()*10;
+ ACH.forEach(a=>{if(!state.achievements.includes(a.id)&&a.cond())state.achievements.push(a.id);});}
+function save(){if(mem)return;try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){mem=true;}}
+function today(){return dayKey(new Date());}
+function dayKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function srsOf(id){return state.srs[id]||{box:0,due:0,seen:0,correct:0,last:null};}
+function updateSRS(id,ok){const s=srsOf(id);s.seen++;if(ok){s.correct++;s.box=Math.min(5,(s.box||0)+1);}else s.box=1;s.due=Date.now()+BOX_MS[s.box];s.last=ok;state.srs[id]=s;}
+function logStudy(ok){const k=today();const l=state.log[k]||{done:0,correct:0,xp:0};l.done++;if(ok)l.correct++;state.log[k]=l;}
+function gainXP(n){state.xp=(state.xp||0)+n;const k=today();const l=state.log[k]||{done:0,correct:0,xp:0};l.xp=(l.xp||0)+n;state.log[k]=l;}
+function dueIds(){const now=Date.now();return ITEMS.filter(i=>{const s=state.srs[i.id];return s&&s.box>0&&s.due<=now;});}
+function weakItems(){return ITEMS.filter(i=>{const s=state.srs[i.id];return s&&s.seen>=2&&(s.correct/s.seen)<0.5;});}
+function masteredCount(){return ITEMS.filter(i=>(state.srs[i.id]||{}).box>=5).length;}
+function seenCount(){return Object.values(state.srs).filter(s=>s.seen>0).length;}
+function streak(){let n=0;const d=new Date();if(!state.log[dayKey(d)])d.setDate(d.getDate()-1);while(state.log[dayKey(d)]){n++;d.setDate(d.getDate()-1);}if(n>state.maxStreak)state.maxStreak=n;return n;}
+function totalDone(){return Object.values(state.log).reduce((a,l)=>a+l.done,0);}
+function totalCorrect(){return Object.values(state.log).reduce((a,l)=>a+l.correct,0);}
+function overallAcc(){const d=totalDone();return d?Math.round(totalCorrect()/d*100):0;}
+function weeklyXP(){let s=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const l=state.log[dayKey(d)];if(l)s+=l.xp||0;}return s;}
+function xpForLevel(L){return 50*(L-1)*L;}
+function getLevel(){let L=1;while(xpForLevel(L+1)<=(state.xp||0))L++;return L;}
+function levelProgress(){const L=getLevel(),a=xpForLevel(L),b=xpForLevel(L+1);return{L,cur:(state.xp||0)-a,need:b-a};}
+
+/* ===================== 実績 ===================== */
+const ACH=[
+ {id:'first',ic:'👣',t:'はじめの一歩',d:'最初の1問を解いた',cond:()=>totalDone()>=1},
+ {id:'d50',ic:'📘',t:'50問クリア',d:'累計50問',cond:()=>totalDone()>=50},
+ {id:'d300',ic:'📚',t:'300問クリア',d:'累計300問',cond:()=>totalDone()>=300},
+ {id:'d1000',ic:'📖',t:'1000問クリア',d:'累計1000問',cond:()=>totalDone()>=1000},
+ {id:'s3',ic:'🔥',t:'3日連続',d:'3日続けた',cond:()=>state.maxStreak>=3},
+ {id:'s7',ic:'🔥',t:'1週間つづけた',d:'7日連続',cond:()=>state.maxStreak>=7},
+ {id:'s30',ic:'🏆',t:'1ヶ月皆勤',d:'30日連続',cond:()=>state.maxStreak>=30},
+ {id:'all5',ic:'🖐️',t:'5教科制覇',d:'全教科にチャレンジ',cond:()=>["英語","数学","国語","理科","社会"].every(s=>ITEMS.filter(i=>i.subject===s).some(i=>(state.srs[i.id]||{}).seen>0))},
+ {id:'m20',ic:'💎',t:'暗記マスター',d:'20項目マスター',cond:()=>masteredCount()>=20},
+ {id:'m100',ic:'💠',t:'暗記の達人',d:'100項目マスター',cond:()=>masteredCount()>=100},
+ {id:'lv5',ic:'⭐',t:'レベル5',d:'レベル5到達',cond:()=>getLevel()>=5},
+ {id:'lv10',ic:'🌟',t:'レベル10',d:'レベル10到達',cond:()=>getLevel()>=10},
+ {id:'acc90',ic:'🎯',t:'正答率90%',d:'累計90%以上(50問～)',cond:()=>totalDone()>=50&&overallAcc()>=90},
+ {id:'perfect',ic:'💯',t:'満点テスト',d:'過去問10問以上で全問正解',cond:()=>!!state._perfect},
+ {id:'xp1000',ic:'✨',t:'1000XP',d:'累計1000XP',cond:()=>(state.xp||0)>=1000},
+];
+function checkAch(){const nw=[];ACH.forEach(a=>{if(!state.achievements.includes(a.id)&&a.cond()){state.achievements.push(a.id);nw.push(a);}});return nw;}
+
+/* ===================== マスコット「スプー」 ===================== */
+function mascotStage(L){return L<3?1:L<5?2:L<8?3:L<12?4:5;}
+function stageName(st){return["","めばえ","わかば","つぼみ","はな","大樹"][st];}
+function face(m){const ch='<circle cx="45" cy="77" r="3.3" fill="#ff9db0" opacity=".75"/><circle cx="75" cy="77" r="3.3" fill="#ff9db0" opacity=".75"/>';
+ if(m==='happy')return ch+'<path d="M48 70 Q52 65 56 70" stroke="#2c3d2f" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M64 70 Q68 65 72 70" stroke="#2c3d2f" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 77 Q60 87 70 77" stroke="#2c3d2f" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+ if(m==='celebrate')return ch+'<path d="M48 70 Q52 64 56 70" stroke="#2c3d2f" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M64 70 Q68 64 72 70" stroke="#2c3d2f" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="80" rx="6" ry="7" fill="#7a3b2e"/>';
+ if(m==='sad')return '<circle cx="52" cy="69" r="3.2" fill="#2c3d2f"/><circle cx="68" cy="69" r="3.2" fill="#2c3d2f"/><path d="M52 82 Q60 76 68 82" stroke="#2c3d2f" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+ return ch+'<circle cx="52" cy="69" r="3.4" fill="#2c3d2f"/><circle cx="68" cy="69" r="3.4" fill="#2c3d2f"/><path d="M53 78 Q60 84 67 78" stroke="#2c3d2f" stroke-width="2.6" fill="none" stroke-linecap="round"/>';}
+function petals(cx,cy,r){let s='';for(let i=0;i<5;i++){const a=i/5*Math.PI*2;s+=`<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r).toFixed(1)}" r="4.6" fill="#ff8fab"/>`;}return s;}
+function topDeco(st){
+ if(st===1)return '<path d="M60 44 C60 36 56 32 52 31" stroke="#49b06a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 31 q-9 -2 -9 6 q9 2 9 -6" fill="#6fd08a"/>';
+ if(st===2)return '<path d="M60 44 L60 28" stroke="#49b06a" stroke-width="4" stroke-linecap="round"/><path d="M60 34 q-11 -3 -12 7 q11 2 12 -7" fill="#6fd08a"/><path d="M60 30 q11 -3 12 7 q-11 2 -12 -7" fill="#6fd08a"/>';
+ if(st===3)return '<path d="M60 44 L60 26" stroke="#49b06a" stroke-width="4" stroke-linecap="round"/><path d="M60 36 q-11 -3 -12 6 q11 2 12 -6" fill="#6fd08a"/><path d="M60 32 q11 -3 12 6 q-11 2 -12 -6" fill="#6fd08a"/><circle cx="60" cy="24" r="6" fill="#ff8fab"/>';
+ if(st===4)return '<path d="M60 44 L60 24" stroke="#49b06a" stroke-width="4" stroke-linecap="round"/><path d="M60 36 q-12 -3 -13 6 q12 2 13 -6" fill="#6fd08a"/><path d="M60 32 q12 -3 13 6 q-12 2 -13 -6" fill="#6fd08a"/>'+petals(60,22,7)+'<circle cx="60" cy="22" r="4" fill="#ffd84d"/>';
+ return [[44,30],[76,30],[60,16]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#5bbf78"/>`).join('')+'<rect x="56" y="30" width="8" height="18" fill="#49b06a"/>'+petals(60,16,7)+'<circle cx="60" cy="16" r="4" fill="#ffd84d"/>';}
+function mascotSVG(L,m,sz){sz=sz||120;const st=mascotStage(L);return `<svg class="mascot" width="${sz}" height="${sz}" viewBox="0 0 120 120"><ellipse cx="60" cy="110" rx="30" ry="6" fill="#000" opacity=".06"/>${topDeco(st)}<ellipse cx="60" cy="74" rx="30" ry="29" fill="#7bd194"/><ellipse cx="60" cy="74" rx="30" ry="29" fill="none" stroke="#49b06a" stroke-width="3"/><ellipse cx="50" cy="64" rx="9" ry="7" fill="#9ee0b0" opacity=".6"/>${face(m)}</svg>`;}
+
+/* ===================== 演出 ===================== */
+const overlay=document.getElementById('overlay');let actx;
+function beep(t){if(!state.settings.sound)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+ const seq=t==='ok'?[[660,0],[880,.09]]:t==='ng'?[[200,0]]:t==='up'?[[523,0],[659,.1],[784,.2],[1046,.3]]:[[440,0]];
+ seq.forEach(([f,tt])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);const s=actx.currentTime+tt;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.18);o.start(s);o.stop(s+.2);});}catch(e){}}
+function confetti(n){n=n||80;const c=['#f5b800','#4f46e5','#16a34a','#e23b4e','#2563eb','#ff8fab'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animation=`conffall ${1+Math.random()*1.3}s ${Math.random()*.4}s forwards`;d.style.opacity=0;d.style.transform=`translateY(0) rotate(${Math.random()*360}deg)`;overlay.appendChild(d);setTimeout(()=>d.remove(),2800);}}
+function floatXP(n){const d=document.createElement('div');d.className='xpfloat';d.textContent='+'+n+' XP';overlay.appendChild(d);setTimeout(()=>d.remove(),1000);}
+function toast(ic,txt){const d=document.createElement('div');d.className='toast';d.innerHTML=`<span style="font-size:20px">${ic}</span><span>${txt}</span>`;overlay.appendChild(d);setTimeout(()=>{d.style.transition='.4s';d.style.opacity=0;d.style.transform='translate(-50%,-20px)';setTimeout(()=>d.remove(),400);},2200);}
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box">${html}</div>`;m.onclick=e=>{if(e.target===m)m.remove();};overlay.appendChild(m);return m;}
+function showLevelUp(L){beep('up');confetti(120);modal(`<div class="bob">${mascotSVG(L,'celebrate',130)}</div><div style="font-size:13px;color:var(--sub);font-weight:800;margin-top:6px">LEVEL UP！</div><div style="font-size:34px;font-weight:800;color:var(--pri)">レベル ${L}</div><div class="muted">スプーが「${stageName(mascotStage(L))}」に育った！</div><button class="btn" style="margin-top:16px" onclick="this.closest('.modal').remove()">やったー！</button>`);}
+
+/* ===================== 画面 ===================== */
+const app=document.getElementById('app');
+let view='home',filter={subjects:[],cats:[],random:false,count:10},examFilter={subjects:[],random:true,count:10};
+function subjColor(s){return SUBJECTS[s]?SUBJECTS[s].c:'var(--pri)';}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function ringSVG(p,col){const r=50,c=2*Math.PI*r,o=c*(1-p/100);return `<svg width="118" height="118" viewBox="0 0 118 118" style="transform:rotate(-90deg)"><circle cx="59" cy="59" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="59" cy="59" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" style="transition:.6s"/></svg>`;}
+function lineChart(){const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dayKey(d));}
+ const pts=days.map((k,idx)=>{const l=state.log[k];return{idx,v:l&&l.done?l.correct/l.done:null};});if(!pts.some(p=>p.v!==null))return `<div class="empty">学習すると正答率の推移が出ます</div>`;
+ const W=320,H=120,pad=8,bot=16,xw=(W-pad*2)/13,xy=p=>[pad+p.idx*xw,pad+(1-p.v)*(H-pad-bot)];let path='',dots='',prev=null;
+ pts.forEach(p=>{if(p.v===null)return;const[x,y]=xy(p);path+=(prev?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';prev=1;dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="var(--pri)"/>`;});
+ const grid=[0,.5,1].map(g=>{const y=pad+(1-g)*(H-pad-bot);return `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="var(--line)"/><text x="2" y="${y-2}" font-size="8" fill="var(--sub)">${g*100}</text>`;}).join('');
+ return `<svg width="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="display:block">${grid}<path d="${path}" fill="none" stroke="var(--pri)" stroke-width="2.4" stroke-linejoin="round"/>${dots}</svg><div class="muted" style="text-align:right;font-size:11px">単位:% ／ 直近14日</div>`;}
+function calGrid(){let cells='';const max=Math.max(1,...Object.values(state.log).map(l=>l.done));for(let i=69;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const l=state.log[dayKey(d)];let col='var(--line)';if(l&&l.done>0){const a=.25+l.done/max*.75;col=`color-mix(in srgb,var(--pri) ${Math.round(a*100)}%,transparent)`;}cells+=`<i style="background:${col}"></i>`;}
+ return `<div class="cal">${cells}</div><div class="legend">少 <i style="background:var(--line)"></i><i style="background:color-mix(in srgb,var(--pri) 45%,transparent)"></i><i style="background:var(--pri)"></i> 多</div>`;}
+function barChart(rows){if(!rows.length)return `<div class="empty">データがありません</div>`;return rows.map(r=>`<div class="bar-row"><div class="lab">${esc(r.lab)}</div><div class="track"><div class="fill" style="width:${Math.round(r.v*100)}%;background:${r.color||'var(--pri)'}"></div></div><div class="val">${r.sub||Math.round(r.v*100)+'%'}</div></div>`).join('');}
+function homeMsg(){const st=streak(),due=dueIds().length,tl=state.log[today()]||{done:0},goal=state.settings.goal;
+ if(tl.done>=goal)return{m:'今日の目標クリア！さすがだね🎉',mood:'celebrate'};if(due>0)return{m:`復習が${due}件たまってるよ。いっしょにやろう！`,mood:'idle'};
+ if(st>=3)return{m:`${st}日連続、その調子！今日もやろう🔥`,mood:'happy'};if(tl.done>0)return{m:'いいペース！もう少しで目標だよ💪',mood:'happy'};return{m:'やあ！今日もちょっとだけ始めよう🌱',mood:'idle'};}
+function leagueName(x){return x>=600?{n:'プラチナ',c:'#5ec6d6'}:x>=300?{n:'ゴールド',c:'#f5b800'}:x>=100?{n:'シルバー',c:'#9aa3b8'}:{n:'ブロンズ',c:'#cd7f32'};}
+function renderHome(){const st=streak(),due=dueIds().length,tl=state.log[today()]||{done:0,correct:0},goal=state.settings.goal,pct=Math.min(100,Math.round(tl.done/goal*100)),lv=levelProgress(),msg=homeMsg(),wx=weeklyXP(),lg=leagueName(wx);
+ app.innerHTML=`<div class="topbar"><div class="brand"><span class="dot"></span>受験スタディ</div><div class="row"><button class="iconbtn" onclick="go('ach')">🏅</button><button class="iconbtn" onclick="go('settings')">⚙️</button></div></div>
+ <div class="card" style="display:flex;justify-content:space-between;gap:8px;text-align:center;padding:12px">
+  <div><div style="font-size:22px;font-weight:800;color:var(--warn)">🔥 ${st}</div><div class="muted" style="font-size:11px">連続日数</div></div>
+  <div><div style="font-size:22px;font-weight:800;color:var(--pri)">Lv.${lv.L}</div><div class="muted" style="font-size:11px">レベル</div></div>
+  <div><div style="font-size:22px;font-weight:800;color:var(--gold)">${state.xp}</div><div class="muted" style="font-size:11px">総XP</div></div>
+  <div><div style="font-size:22px;font-weight:800;color:${lg.c}">${lg.n}</div><div class="muted" style="font-size:11px">週間リーグ</div></div></div>
+ <div class="card"><div class="reactbox"><div class="bob">${mascotSVG(lv.L,msg.mood,88)}</div><div style="flex:1"><div class="bubble">${msg.m}</div></div></div>
+  <div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:4px"><span>レベル ${lv.L}</span><span class="muted">${lv.cur} / ${lv.need} XP</span></div><div class="xpbar"><i style="width:${Math.round(lv.cur/lv.need*100)}%"></i></div></div></div>
+ <div class="card center"><div class="h-title" style="text-align:left">今日の目標</div><div style="position:relative;width:118px;height:118px;margin:0 auto">${ringSVG(pct,'var(--ok)')}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-size:26px">${tl.done}</b><span class="muted">/ ${goal} 問</span></div></div>
+  <div class="muted" style="margin-top:6px">${tl.done>=goal?'今日は達成ずみ！ボーナスXP獲得🎁':'あと '+Math.max(0,goal-tl.done)+' 問で +50XPボーナス'}</div></div>
+ <div class="row" style="margin-bottom:12px"><button class="btn" onclick="go('study')">⚡ 学習をはじめる</button><button class="btn sec" style="flex:0 0 42%" onclick="quickRandom()">🎲 ランダム10問</button></div>
+ ${due>0?`<button class="btn ok sm" style="margin-bottom:12px" onclick="go('review')">🔁 復習する（${due}件）</button>`:''}
+ <div class="grid3"><div class="stat"><div class="n">${seenCount()}</div><div class="l">学習した項目</div></div><div class="stat"><div class="n" style="color:var(--ok)">${masteredCount()}</div><div class="l">マスター</div></div><div class="stat"><div class="n" style="color:var(--gold)">${state.achievements.length}</div><div class="l">実績バッジ</div></div></div>
+ <div class="card"><div class="h-title">正答率の推移</div>${lineChart()}</div>
+ <div class="card"><div class="h-title">学習カレンダー（70日）</div>${calGrid()}</div><div style="height:6px"></div>`;}
+function renderAch(){const got=ACH.filter(a=>state.achievements.includes(a.id)).length;
+ app.innerHTML=`<div class="topbar"><div class="brand"><span class="dot"></span>実績・ごほうび</div><button class="iconbtn" onclick="go('home')">✕</button></div>
+ <div class="card center"><div class="bob">${mascotSVG(getLevel(),'happy',96)}</div><div style="font-weight:800;font-size:16px;margin-top:4px">スプー（${stageName(mascotStage(getLevel()))}）</div><div class="muted">レベル${getLevel()}　続けるともっと育つよ</div></div>
+ <div class="card"><div class="h-title">実績バッジ（${got}/${ACH.length}）</div>${ACH.map(a=>{const on=state.achievements.includes(a.id);return `<div class="badge ${on?'on':'off'}"><div class="bi">${on?a.ic:'🔒'}</div><div style="flex:1"><div class="bt">${a.t}</div><div class="bd">${a.d}</div></div>${on?'<span class="pill" style="color:var(--ok)">達成</span>':''}</div>`;}).join('')}</div><div style="height:6px"></div>`;}
+function renderStudy(){const subs=Object.keys(SUBJECTS),act=filter.subjects.length?filter.subjects:subs,catOpts=[...new Set(act.flatMap(s=>CATS[s]||[]))];
+ app.innerHTML=`<div class="topbar"><div class="brand"><span class="dot"></span>学習（スキマ時間）</div></div>
+ <div class="card"><div class="h-title">教科をえらぶ（複数可・未選択=全教科）</div><div class="chips">${subs.map(s=>`<button class="chip ${filter.subjects.includes(s)?'on':''}" data-s style="--c:${subjColor(s)}" onclick="toggleSubj('${s}')"><span class="subdot" style="background:${subjColor(s)}"></span>${esc(s)}</button>`).join('')}</div>
+  <div class="h-title" style="margin-top:14px">分野をえらぶ（未選択=すべて）</div><div class="chips">${catOpts.map(c=>`<button class="chip ${filter.cats.includes(c)?'on':''}" onclick="toggleCat('${c}')">${esc(c)}</button>`).join('')||'<span class="muted">教科を選ぶと分野が出ます</span>'}</div></div>
+ <div class="card"><div class="switch"><div><b>🎲 ランダム出題</b><div class="muted">順番をシャッフル</div></div><button class="toggle ${filter.random?'on':''}" onclick="filter.random=!filter.random;renderStudy()"><i></i></button></div>
+  <div class="h-title" style="margin-top:6px">出題数</div><div class="seg">${[5,10,20].map(n=>`<button class="${filter.count===n?'on':''}" onclick="filter.count=${n};renderStudy()">${n}問</button>`).join('')}</div></div>
+ <button class="btn" onclick="startStudy()">この条件で学習（${buildPool(studyOpts()).length}問から出題）</button><div style="height:14px"></div>
+ <div class="card"><div class="h-title">💡 コツ</div><div class="muted">正解＝XP獲得。「覚えた」を選ぶほど次に出る間隔がのび、Lv5でマスター。まちがいは「復習」に自動でたまります。</div></div>`;}
+function toggleSubj(s){const i=filter.subjects.indexOf(s);if(i<0)filter.subjects.push(s);else filter.subjects.splice(i,1);filter.cats=filter.cats.filter(c=>(filter.subjects.length?filter.subjects:Object.keys(SUBJECTS)).some(su=>(CATS[su]||[]).includes(c)));renderStudy();}
+function toggleCat(c){const i=filter.cats.indexOf(c);if(i<0)filter.cats.push(c);else filter.cats.splice(i,1);renderStudy();}
+function studyOpts(){return{subjects:filter.subjects,cats:filter.cats,types:null,random:filter.random,count:filter.count,preferNew:true};}
+function renderExam(){const subs=Object.keys(SUBJECTS);
+ app.innerHTML=`<div class="topbar"><div class="brand"><span class="dot"></span>過去問演習</div></div>
+ <div class="card"><div class="h-title">教科をえらぶ（未選択=全教科ミックス）</div><div class="chips">${subs.map(s=>`<button class="chip ${examFilter.subjects.includes(s)?'on':''}" data-s style="--c:${subjColor(s)}" onclick="toggleExamSubj('${s}')"><span class="subdot" style="background:${subjColor(s)}"></span>${esc(s)}</button>`).join('')}</div></div>
+ <div class="card"><div class="switch"><div><b>🎲 ランダム出題</b><div class="muted">本番形式で順不同</div></div><button class="toggle ${examFilter.random?'on':''}" onclick="examFilter.random=!examFilter.random;renderExam()"><i></i></button></div>
+  <div class="h-title" style="margin-top:6px">問題数</div><div class="seg">${[10,20,30].map(n=>`<button class="${examFilter.count===n?'on':''}" onclick="examFilter.count=${n};renderExam()">${n}問</button>`).join('')}</div></div>
+ <button class="btn" onclick="startExam()">テスト開始（4択・採点あり）</button><div style="height:14px"></div>
+ <div class="card"><div class="h-title">📝 過去問モード</div><div class="muted">入試でよく出る4択を採点付きで。10問以上を全問正解で「満点テスト」バッジ！</div></div>`;}
+function toggleExamSubj(s){const i=examFilter.subjects.indexOf(s);if(i<0)examFilter.subjects.push(s);else examFilter.subjects.splice(i,1);renderExam();}
+function renderReview(){const due=dueIds(),weak=weakItems();
+ app.innerHTML=`<div class="topbar"><div class="brand"><span class="dot"></span>復習</div></div>
+ <div class="card center" style="padding:20px"><div class="big-emoji">🔁</div><div class="score" style="color:var(--warn)">${due.length}</div><div class="muted">いま復習すべき項目</div>${due.length?`<button class="btn ok" style="margin-top:14px" onclick="startList(${JSON.stringify(due.map(i=>i.id)).replace(/"/g,'&quot;')},true)">復習をはじめる</button>`:`<div class="muted" style="margin-top:12px">今は復習予定なし！新しい項目を学習しよう👏</div>`}</div>
+ <div class="card"><div class="h-title">🔥 苦手リスト（正答率50%未満）</div>${weak.length?weak.slice(0,20).map(i=>{const s=srsOf(i.id),a=Math.round(s.correct/s.seen*100);return `<div class="list-item"><span class="subdot" style="background:${subjColor(i.subject)}"></span><div style="flex:1;min-width:0"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(i.type==='f'?i.front:i.q)}</div><div class="muted" style="font-size:11px">${esc(i.subject)}・${esc(i.category)}</div></div><span class="pill" style="color:var(--ng)">${a}%</span></div>`;}).join('')+`<button class="btn sec sm" style="margin-top:12px" onclick="startList(${JSON.stringify(weak.map(i=>i.id)).replace(/"/g,'&quot;')},true)">苦手をまとめて復習</button>`:`<div class="empty">まだ苦手項目はありません</div>`}</div>`;}
+function renderStats(){const subs=Object.keys(SUBJECTS);
+ const subRows=subs.map(s=>{const items=ITEMS.filter(i=>i.subject===s);let seen=0,cor=0,tot=0;items.forEach(i=>{const x=state.srs[i.id];if(x&&x.seen){seen++;cor+=x.correct;tot+=x.seen;}});return{lab:s,v:tot?cor/tot:0,color:subjColor(s),sub:tot?Math.round(cor/tot*100)+'%':'-',seen,all:items.length};});
+ const catRows=[];subs.forEach(s=>(CATS[s]||[]).forEach(c=>{const items=ITEMS.filter(i=>i.subject===s&&i.category===c);let cor=0,tot=0;items.forEach(i=>{const x=state.srs[i.id];if(x&&x.seen){cor+=x.correct;tot+=x.seen;}});if(tot)catRows.push({lab:c,v:cor/tot,color:subjColor(s),sub:Math.round(cor/tot*100)+'%'});}));catRows.sort((a,b)=>a.v-b.v);
+ const boxes=[0,0,0,0,0,0];ITEMS.forEach(i=>{boxes[(state.srs[i.id]||{}).box||0]++;});
+ app.innerHTML=`<div class="topbar"><div class="brand"><span class="dot"></span>分析</div></div>
+ <div class="grid3"><div class="stat"><div class="n">${totalDone()}</div><div class="l">累計 解答数</div></div><div class="stat"><div class="n">${overallAcc()}%</div><div class="l">正答率</div></div><div class="stat"><div class="n">${Object.keys(state.log).length}</div><div class="l">学習日数</div></div></div>
+ <div class="card"><div class="h-title">教科別 正答率</div>${barChart(subRows)}<div class="muted" style="margin-top:6px">学習済み：${subRows.map(r=>r.lab+' '+r.seen+'/'+r.all).join(' ／ ')}</div></div>
+ <div class="card"><div class="h-title">分野別 正答率（苦手順）</div>${barChart(catRows)}</div>
+ <div class="card"><div class="h-title">習得度（間隔反復ボックス）</div>${barChart([0,1,2,3,4,5].map(i=>({lab:i===0?'未学習':'Lv'+i,v:boxes[i]/ITEMS.length,color:i>=5?'var(--ok)':i===0?'var(--line)':'var(--pri)',sub:boxes[i]+'項目'})))}<div class="muted" style="margin-top:6px">マスター：${masteredCount()} / 全${ITEMS.length}項目</div></div><div style="height:6px"></div>`;}
+function renderSettings(){const cnt={};Object.keys(SUBJECTS).forEach(s=>cnt[s]=ITEMS.filter(i=>i.subject===s).length);
+ app.innerHTML=`<div class="topbar"><div class="brand"><span class="dot"></span>設定</div><button class="iconbtn" onclick="go('home')">✕</button></div>
+ <div class="card"><div class="h-title">1日の目標問題数</div><div class="seg">${[10,20,30,50].map(n=>`<button class="${state.settings.goal===n?'on':''}" onclick="state.settings.goal=${n};save();renderSettings()">${n}</button>`).join('')}</div></div>
+ <div class="card"><div class="switch"><div><b>🔊 効果音</b></div><button class="toggle ${state.settings.sound?'on':''}" onclick="state.settings.sound=!state.settings.sound;save();renderSettings()"><i></i></button></div><div class="switch"><div><b>🌙 ダークモード</b></div><button class="toggle ${state.settings.dark?'on':''}" onclick="toggleDark()"><i></i></button></div></div>
+ <div class="card"><div class="h-title">収録内容（全${ITEMS.length}問）</div><div class="muted">${Object.keys(SUBJECTS).map(s=>s+' '+cnt[s]).join(' ／ ')}${(state.custom&&state.custom.length)?'　＋追加 '+state.custom.length+'問':''}</div></div>
+ <div class="card"><div class="h-title">➕ 問題を追加（無料・無制限）</div>
+  <div class="muted" style="margin-bottom:8px">下のJSON形式で貼り付けるか、ファイルを読み込むと問題を追加できます。暗記カードと4択の両方に対応。</div>
+  <textarea id="impText" rows="5" placeholder='[
+ {"subject":"英語","category":"単語","front":"apple","back":"りんご"},
+ {"subject":"社会","category":"歴史","q":"鎌倉幕府を開いたのは？","choices":["源頼朝","足利尊氏"],"a":0,"exp":"武士の政権"}
+]'></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn sm" onclick="importFromText()">貼り付けを追加</button><button class="btn sec sm" onclick="document.getElementById('filein').click()">ファイル読込</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="exportCustom()">追加分を書き出し(コピー)</button><button class="btn ghost sm" style="color:var(--ng);border-color:var(--ng)" onclick="clearCustom()">追加分を削除</button></div></div>
+ <div class="card"><div class="h-title">データ</div><button class="btn sec sm" style="margin-bottom:8px" onclick="exportData()">学習記録をバックアップ(コピー)</button><button class="btn ghost sm" style="color:var(--ng);border-color:var(--ng)" onclick="resetData()">学習記録をリセット</button></div>
+ <div class="muted center" style="font-size:11px">サーバー不要・完全無料。URLを共有すれば誰でも使えます（記録は各自の端末に保存）。</div><div style="height:6px"></div>`;}
+function toggleDark(){state.settings.dark=!state.settings.dark;applyDark();save();renderSettings();}
+function applyDark(){if(state.settings.dark)document.documentElement.setAttribute('data-dark','');else document.documentElement.removeAttribute('data-dark');}
+function exportData(){const t=JSON.stringify(state);navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert('コピーしました')).catch(()=>prompt('コピーして保存:',t)):prompt('コピーして保存:',t);}
+function resetData(){if(confirm('学習記録・XP・バッジを消します（追加問題は残ります）。よろしいですか？')){const c=state.custom;state=defState();state.custom=c;save();rebuildItems();go('home');}}
+/* 問題インポート */
+function importItems(arr){if(!Array.isArray(arr))return alert('配列[...]の形式にしてください');let add=0;arr.forEach(o=>{const n=normItem(o);if(n&&!state.custom.some(x=>x.id===n.id)){state.custom.push({subject:n.subject,category:n.category,type:n.type,front:n.front,back:n.back,q:n.q,choices:n.choices,a:n.a,exp:n.exp});add++;}});save();rebuildItems();alert(add+'問を追加しました（合計'+ITEMS.length+'問）');renderSettings();}
+function importFromText(){const t=document.getElementById('impText').value.trim();if(!t)return;let arr;try{arr=JSON.parse(t);}catch(e){return alert('JSONの形式が正しくありません。[ ] で囲み、各項目を , で区切ってください。');}importItems(arr);}
+document.getElementById('filein').addEventListener('change',function(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let arr;try{arr=JSON.parse(r.result);}catch(x){return alert('JSONの形式が正しくありません');}importItems(arr);};r.readAsText(f);this.value='';});
+function exportCustom(){const t=JSON.stringify((state.custom||[]).map(c=>c.type==='c'?{subject:c.subject,category:c.category,q:c.q,choices:c.choices,a:c.a,exp:c.exp}:{subject:c.subject,category:c.category,front:c.front,back:c.back}),null,1);navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert('追加分をコピーしました')).catch(()=>prompt('コピー:',t)):prompt('コピー:',t);}
+function clearCustom(){if(confirm('追加した問題をすべて削除しますか？（内蔵問題は残ります）')){state.custom=[];save();rebuildItems();renderSettings();}}
+/* プール */
+function buildPool(o){let pool=ITEMS.filter(i=>{if(o.subjects&&o.subjects.length&&!o.subjects.includes(i.subject))return false;if(o.cats&&o.cats.length&&!o.cats.includes(i.category))return false;if(o.types&&o.types.length&&!o.types.includes(i.type))return false;return true;});const now=Date.now();if(o.preferNew)pool.sort((a,b)=>rank(a,now)-rank(b,now));if(o.random)shuffle(pool);return pool;}
+function rank(i,now){const s=state.srs[i.id];if(!s||!s.seen)return 0;if(s.box>0&&s.due<=now)return 1;return 2;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* セッション */
+const ses=document.getElementById('session');let S=null;
+function startStudy(){const p=buildPool(studyOpts());if(!p.length)return alert('条件に合う問題がありません');runSession(p.slice(0,filter.count),'study');}
+function startExam(){let p=buildPool({subjects:examFilter.subjects,types:['c'],random:examFilter.random,preferNew:false});if(!p.length)return alert('問題がありません');if(!examFilter.random)shuffle(p);runSession(p.slice(0,examFilter.count),'exam');}
+function quickRandom(){runSession(buildPool({random:true,preferNew:true}).slice(0,10),'study');}
+function startList(ids,random){let p=ids.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);if(random)shuffle(p);runSession(p,'review');}
+function runSession(items,mode){S={items,mode,idx:0,correct:0,wrong:[],revealed:false,answered:false,startXP:state.xp,startLv:getLevel(),combo:0,maxCombo:0};ses.classList.add('show');document.body.style.overflow='hidden';renderSession();}
+function closeSession(){ses.classList.remove('show');document.body.style.overflow='';S=null;render();}
+function renderSession(){if(S.idx>=S.items.length)return renderSummary();const it=S.items[S.idx],p=Math.round(S.idx/S.items.length*100),col=subjColor(it.subject);let body,foot;
+ if(it.type==='f'){body=`<div class="qcard"><span class="qtag" style="background:${col}">${esc(it.subject)}・${esc(it.category)}</span><div class="flashfront">${esc(it.front)}</div>${S.revealed?`<div class="flashback">${esc(it.back)}</div>`:`<div class="muted center" style="padding:10px">タップして答えを表示</div>`}</div>`;
+  foot=S.revealed?`<button class="btn ng" onclick="gradeFlash(false)">まだ</button><button class="btn ok" onclick="gradeFlash(true)">覚えた</button>`:`<button class="btn" onclick="S.revealed=true;renderSession()">答えを見る</button>`;
+ }else{body=`<div class="qcard"><span class="qtag" style="background:${col}">${esc(it.subject)}・${esc(it.category)}</span><div class="qtext">${esc(it.q)}</div>${it.choices.map((c,i)=>`<button class="opt" id="opt${i}" onclick="pick(${i})">${esc(c)}</button>`).join('')}${S.answered?`<div class="exp"><b style="color:${S.lastCorrect?'var(--ok)':'var(--ng)'}">${S.lastCorrect?'◯ 正解':'✕ 不正解'}</b>　${esc(it.exp||'')}</div>`:''}</div>`;
+  foot=S.answered?`<button class="btn" onclick="next()">次へ ▶</button>`:`<div class="muted center" style="flex:1;align-self:center">選択肢をタップ</div>`;}
+ ses.innerHTML=`<div class="s-top"><button class="x" onclick="closeSession()">✕</button><div class="pbar"><i style="width:${p}%"></i></div>${(S.combo>=2)?`<span class="pill" style="color:var(--warn);white-space:nowrap">🔥${S.combo}</span>`:''}<div class="muted" style="font-size:13px;white-space:nowrap">${S.idx+1}/${S.items.length}</div></div><div class="s-body" ${it.type==='f'&&!S.revealed?'onclick="S.revealed=true;renderSession()" style="cursor:pointer"':''}>${body}</div><div class="s-foot">${foot}</div>`;}
+function pick(i){if(S.answered)return;const it=S.items[S.idx];S.answered=true;S.lastCorrect=(i===it.a);document.querySelectorAll('.opt').forEach((el,idx)=>{el.onclick=null;if(idx===it.a)el.classList.add('correct');else if(idx===i)el.classList.add('wrong');else el.classList.add('dim');});record(it,S.lastCorrect,S.lastCorrect?10:2);
+ const card=document.querySelector('.qcard');if(card){const d=document.createElement('div');d.className='exp';d.innerHTML=`<b style="color:${S.lastCorrect?'var(--ok)':'var(--ng)'}">${S.lastCorrect?'◯ 正解':'✕ 不正解'}</b>　${esc(it.exp||'')}`;card.appendChild(d);}const foot=document.querySelector('.s-foot');if(foot)foot.innerHTML=`<button class="btn" onclick="next()">次へ ▶</button>`;}
+function gradeFlash(ok){const it=S.items[S.idx];record(it,ok,ok?8:3);next();}
+function record(it,ok,xp){if(ok){S.correct++;S.combo=(S.combo||0)+1;if(S.combo>(S.maxCombo||0))S.maxCombo=S.combo;beep('ok');floatXP(xp);if(S.combo>0&&S.combo%5===0){gainXP(S.combo);toast('🔥',S.combo+'コンボ！ +'+S.combo+'XP');}}else{S.combo=0;S.wrong.push(it);beep('ng');}updateSRS(it.id,ok);logStudy(ok);gainXP(xp);save();}
+function next(){S.idx++;S.revealed=false;S.answered=false;renderSession();}
+function renderSummary(){gainXP(5);const tl=state.log[today()]||{done:0};let goalJust=false;if(tl.done>=state.settings.goal&&!tl.bonus){tl.bonus=true;state.log[today()]=tl;gainXP(50);goalJust=true;}
+ if(S.mode==='exam'&&S.items.length>=10&&S.correct===S.items.length)state._perfect=true;const newAch=checkAch();save();
+ const gained=state.xp-S.startXP,newLv=getLevel(),n=S.items.length,c=S.correct,acc=n?Math.round(c/n*100):0,emoji=acc>=80?'🎉':acc>=50?'💪':'📚';if(acc>=80||goalJust)confetti(90);
+ ses.innerHTML=`<div class="s-top"><button class="x" onclick="closeSession()">✕</button><div class="pbar"><i style="width:100%"></i></div></div><div class="s-body center">
+  <div class="qcard"><div class="bob">${mascotSVG(newLv,acc>=50?'celebrate':'sad',96)}</div><div class="muted">今回の結果</div><div class="score" style="color:var(--pri)">${c} / ${n}</div><div class="muted">正答率 ${acc}%</div><div style="margin-top:12px;display:flex;gap:8px;justify-content:center"><span class="pill" style="color:var(--gold);font-size:13px">＋${gained} XP</span>${S.maxCombo>=3?`<span class="pill" style="color:var(--warn);font-size:13px">🔥最大${S.maxCombo}コンボ</span>`:''}${goalJust?`<span class="pill" style="color:var(--ok);font-size:13px">🎁 目標達成ボーナス</span>`:''}</div></div>
+  ${newAch.length?`<div class="qcard" style="text-align:left"><div class="h-title">🏅 新しいバッジ！</div>${newAch.map(a=>`<div class="badge on"><div class="bi">${a.ic}</div><div style="flex:1"><div class="bt">${a.t}</div><div class="bd">${a.d}</div></div></div>`).join('')}</div>`:''}
+  ${S.wrong.length?`<div class="qcard" style="text-align:left"><div class="h-title">まちがえた項目（${S.wrong.length}）</div>${S.wrong.map(i=>`<div class="list-item"><span class="subdot" style="background:${subjColor(i.subject)}"></span><div style="flex:1;min-width:0"><div style="font-weight:700">${esc(i.type==='f'?i.front:i.q)}</div><div class="muted" style="font-size:12px">${esc(i.type==='f'?i.back:i.choices[i.a])}</div></div></div>`).join('')}</div>`:`<div class="muted" style="padding:8px">全問クリア！その調子👏</div>`}
+  </div><div class="s-foot">${S.wrong.length?`<button class="btn sec" onclick="retryWrong()">まちがい直し</button>`:''}<button class="btn" onclick="closeSession()">完了</button></div>`;
+ if(newLv>S.startLv)setTimeout(()=>showLevelUp(newLv),600);else newAch.forEach((a,k)=>setTimeout(()=>{beep('ok');toast(a.ic,'バッジ獲得：'+a.t);},700+k*600));}
+function retryWrong(){runSession(S.wrong.slice(),'review');}
+/* ルーティング */
+function go(v){view=v;render();window.scrollTo(0,0);}
+function render(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));({home:renderHome,study:renderStudy,exam:renderExam,review:renderReview,stats:renderStats,settings:renderSettings,ach:renderAch}[view]||renderHome)();}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+load();applyDark();save();render();
+</script>
+</body>
+</html>
